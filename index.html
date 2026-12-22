@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>elawam — أنظمة بتشتغل على شغلك</title>
+<meta name="description" content="elawam: مسكني لإدارة المجمعات السكنية، الميزان لمكاتب المحاماة، و elawam ERP للشركات. جرّب الأسئلة التمانية وهيترشحلك النظام المناسب.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14201d; --ink2:#5c6b66; --ink3:#8a9691;
+  --line:#e7e1d6; --sand:#f8f4ec; --paper:#ffffff;
+  --green:#0e5b47; --green-soft:#e9f1ed; --green-line:#cfe0d8;
+  --navy:#1f3355; --navy-soft:#eceff7;
+  --amber:#8a5a12; --amber-soft:#fbf1de;
+  --red:#a3271f;
+  --r:18px; --r-lg:26px;
+  --shadow:0 1px 2px rgba(20,32,29,.04),0 12px 32px -18px rgba(20,32,29,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+h1,h2,h3,h4{margin:0; line-height:1.35; letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1160px; margin-inline:auto; padding-inline:20px}
+.sec{padding-block:76px}
+.sec--sand{background:var(--sand)}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--green); background:var(--green-soft); border:1px solid var(--green-line); padding:5px 12px; border-radius:999px}
+.h2{font-size:clamp(1.5rem,3.2vw,2.15rem); font-weight:900; margin-top:14px}
+.lead{color:var(--ink2); font-size:1.02rem; margin-top:10px; max-width:62ch}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+
+/* prototype banner */
+.proto{background:#1b2a26; color:#f4efe6; font-size:13px; padding:9px 14px; text-align:center; position:sticky; top:0; z-index:60}
+.proto b{color:#ffd79a; font-weight:800}
+.proto span{opacity:.8}
+
+/* header */
+.top{position:sticky; top:38px; z-index:50; background:rgba(255,255,255,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.top .row{display:flex; align-items:center; justify-content:space-between; gap:16px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.15rem; letter-spacing:-.02em}
+.brand .dot{width:12px; height:12px; border-radius:4px; background:var(--green); display:inline-block; transform:rotate(45deg)}
+.top nav{display:flex; gap:22px; font-size:14px; color:var(--ink2)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; cursor:pointer; font-family:inherit; font-weight:800; font-size:15px; border-radius:12px; padding:13px 22px; text-decoration:none; transition:transform .12s ease, box-shadow .12s ease, background .12s}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--green); color:#fff; box-shadow:0 10px 24px -14px rgba(14,91,71,.9)}
+.btn--primary:hover{background:#0b4b3b}
+.btn--ghost{background:#fff; color:var(--ink); border:1px solid var(--line)}
+.btn--ghost:hover{border-color:#c9c2b4}
+.btn--sm{padding:10px 16px; font-size:14px; border-radius:10px}
+@media(max-width:820px){.top nav{display:none}}
+@media(max-width:700px){.proto{position:static}.top{top:0}}
+
+/* hero */
+.hero{padding-block:56px 64px; background:linear-gradient(180deg,#fbf8f2 0%,#fff 100%)}
+.hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:44px; align-items:start}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr; gap:30px}}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem); font-weight:900; margin-top:18px; letter-spacing:-.025em}
+.hero h1 em{font-style:normal; color:var(--green)}
+.hero .sub{font-size:1.08rem; color:var(--ink2); margin-top:16px; max-width:52ch}
+.pills{list-style:none; padding:0; margin:26px 0 0; display:grid; gap:11px}
+.pills li{display:flex; align-items:flex-start; gap:10px; font-size:15px; color:var(--ink)}
+.pills svg{flex:none; margin-top:5px}
+.offer{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap}
+.coupon{border:1px dashed #d9cfbc; background:#fffdf8; border-radius:14px; padding:12px 16px; display:flex; align-items:center; gap:10px; min-width:190px}
+.coupon b{font-size:1.35rem; font-weight:900; color:var(--green); line-height:1}
+.coupon span{font-size:13px; color:var(--ink2); line-height:1.5}
+
+/* quiz */
+.quiz{background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow); overflow:hidden; position:relative}
+.quiz__head{padding:20px 22px 0}
+.quiz__ribbon{display:inline-block; background:var(--amber-soft); color:var(--amber); font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px}
+.quiz__title{font-size:1.18rem; font-weight:900; margin-top:10px}
+.quiz__meta{display:flex; align-items:center; gap:12px; margin-top:14px}
+.ring{width:46px; height:46px; flex:none; position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none; stroke-width:5}
+.ring .bg{stroke:#eee7db}
+.ring .fg{stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset .35s ease}
+.ring b{position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:900}
+.quiz__meta p{font-size:13px; color:var(--ink2); line-height:1.6}
+.quiz__body{padding:18px 22px 22px}
+.q__n{font-size:12px; font-weight:800; color:var(--ink3)}
+.q__t{font-size:1.02rem; font-weight:800; margin-top:2px}
+.opts{display:grid; gap:9px; margin-top:14px}
+.opt{position:relative; display:block; direction:rtl; width:100%; text-align:right; padding-block:11px; padding-inline-start:44px; padding-inline-end:13px; background:#fff; border:1px solid var(--line); border-radius:12px; font-family:inherit; font-size:14px; line-height:1.7; color:var(--ink); cursor:pointer; transition:border-color .12s, background .12s}
+.opt:hover{border-color:#bdb3a0; background:#fffdf9}
+.opt.is-on{border-color:var(--green); background:var(--green-soft)}
+.opt__k{font-weight:800; flex:none}
+.opt__g{color:var(--ink2); font-size:12.5px; font-weight:400}
+.opt__tick{position:absolute; inset-inline-start:14px; top:50%; margin-top:-9px; width:18px; height:18px; border-radius:50%; border:1.5px solid #d6cec0; display:grid; place-items:center; font-size:11px; color:#fff}
+.opt.is-on .opt__tick{background:var(--green); border-color:var(--green)}
+.quiz__foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px}
+.linky{background:none; border:0; font-family:inherit; font-size:13px; color:var(--ink2); cursor:pointer; padding:6px 2px; text-decoration:underline; text-underline-offset:4px}
+.linky:hover{color:var(--ink)}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+.chip{font-size:11.5px; background:var(--sand); border:1px solid var(--line); color:var(--ink2); padding:3px 9px; border-radius:999px}
+.field{margin-top:10px}
+.field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink2); margin-bottom:5px}
+.field input{width:100%; font-family:inherit; font-size:15px; padding:11px 12px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+.field input:focus{outline:2px solid #bfd8cf; outline-offset:1px; border-color:var(--green)}
+.err{color:var(--red); font-size:12px; margin-top:4px; min-height:0}
+.result{background:var(--green-soft); border:1px solid var(--green-line); border-radius:16px; padding:16px}
+.result .k{font-size:12px; font-weight:800; color:var(--green)}
+.result h4{font-size:1.2rem; font-weight:900; margin-top:4px}
+.result p{font-size:13.5px; color:#2e4a41; margin-top:6px}
+.note{font-size:12px; color:var(--ink3); margin-top:12px; line-height:1.7}
+.thanks{text-align:center; padding:8px 0 4px}
+.thanks .big{font-size:2rem}
+.thanks h4{font-size:1.1rem; font-weight:900; margin-top:8px}
+.thanks p{font-size:13.5px; color:var(--ink2); margin-top:6px}
+.wa{background:var(--sand); border:1px solid var(--line); border-radius:12px; padding:12px; font-size:12.5px; color:var(--ink2); margin-top:12px; white-space:pre-line; line-height:1.8}
+</style>
+</head>
+<body>
+<div class="proto">نسخة تجريبية للمراجعة <b>·</b> <span>الشكل والأسئلة للموافقة، ومفيش بيانات بتتبعت لأي حد</span></div>
+
+<header class="top">
+  <div class="wrap row">
+    <div class="brand"><span class="dot"></span> elawam</div>
+    <nav>
+      <a href="#showcase">شوف النظام</a>
+      <a href="#products">المنتجات</a>
+      <a href="#fits">مناسب لنشاطك</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#quiz">جرّب الأسئلة</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">برمجيات مصرية · عربي بالكامل</span>
+      <h1>أنظمة بتشتغل على <em>شغلك</em>، من أول يوم</h1>
+      <p class="sub">مسكني للمجمعات السكنية، الميزان لمكاتب المحاماة، و elawam ERP للشركات. كل نظام مبني على شغل حقيقي، وبيقرا بياناتك انت، مش قوالب جاهزة.</p>
+      <ul class="pills">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e5b47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>عربي من اليمين للشمال، من غير ترجمة على وشك</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e5b47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>شغال من الموبايل في الشارع وفي المكتب</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e5b47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>بياناتك على قاعدة واحدة، مش شيتات متفرقة</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0e5b47" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>بنمشي معاك في التركيب خطوة بخطوة</span></li>
+      </ul>
+      <div class="offer">
+        <div class="coupon"><b>عرض</b><span>توضيحي مجاني<br>على شغلك انت</span></div>
+        <div class="coupon"><b>بدون</b><span>أي دفع أونلاين<br>ولا كارت في أي خطوة</span></div>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz">
+      <div class="quiz__head">
+        <span class="quiz__ribbon">أقل من دقيقة</span>
+        <h3 class="quiz__title">جاوب ٨ أسئلة، ونقولك النظام المناسب لشغلك</h3>
+        <div class="quiz__meta">
+          <div class="ring">
+            <svg width="46" height="46"><circle class="bg" cx="23" cy="23" r="19"></circle><circle class="fg" id="ring" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="119.4"></circle></svg>
+            <b id="ringN">١</b>
+          </div>
+          <p>أسئلة قصيرة، وكل اختيار بينقلك لوحده.<br>الترشيح بيظهر قدامك قبل ما نطلب رقمك.</p>
+        </div>
+      </div>
+      <div class="quiz__body">
+        <div id="qBody"></div>
+        <div class="quiz__foot" id="qFoot"></div>
+        <div class="chips" id="qChips"></div>
+        <p class="note" id="qNote">من غير أي دفع، ومن غير بطاقة ائتمان.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust__row">
+    <div class="trust__item"><b>عربي بالكامل</b><span>واجهة وطباعة وتقارير</span></div>
+    <div class="trust__item"><b>من الموبايل</b><span>نفس الشغل في جيبك</span></div>
+    <div class="trust__item"><b>قاعدة واحدة</b><span>كل الأرقام متطابقة</span></div>
+    <div class="trust__item"><b>تركيب معاك</b><span>خطوة بخطوة</span></div>
+  </div>
+</section>
+
+<section class="sec" id="showcase">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">جولة سريعة</span>
+      <h2 class="h2">شوف النظام بيخلّص إيه في شغلك</h2>
+      <p class="lead">ستة لقطات من الشاشات اللي هتستخدمها كل يوم. من التطبيقات نفسها، مش صور ديكور.</p>
+    </div>
+
+    <div class="show">
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>مجمع الياسمين · عمارة ب</span><span class="mock__pill">٢٤ وحدة</span></div>
+          <div class="units">
+            <i class="u u--on"></i><i class="u u--on"></i><i class="u"></i><i class="u u--on"></i>
+            <i class="u u--on"></i><i class="u"></i><i class="u u--on"></i><i class="u u--on"></i>
+            <i class="u u--on"></i><i class="u u--on"></i><i class="u"></i><i class="u u--on"></i>
+          </div>
+          <div class="mock__legend"><span><i class="dot dot--on"></i>مسكونة</span><span><i class="dot"></i>فاضية</span></div>
+        </div>
+        <h3>شجرة واحدة: مجمع، عمارة، وحدة، ساكن</h3>
+        <p>تفتح المجمع تشوف عماراته، وتفتح العمارة تشوف وحداتها وسكانها. كل حاجة في مكانها، ومفيش ملفين لنفس الوحدة.</p>
+      </article>
+
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>المصاريف الشهرية</span><span class="mock__pill">ديسمبر</span></div>
+          <div class="bar"><span>محصّل</span><i style="--w:78%"></i><b>٧٨٪</b></div>
+          <div class="bar"><span>متأخر</span><i class="bar--warn" style="--w:16%"></i><b>١٦٪</b></div>
+          <div class="bar"><span>إعفاءات</span><i class="bar--mute" style="--w:6%"></i><b>٦٪</b></div>
+        </div>
+        <h3>المصاريف المشتركة بتتحصّل لوحدها</h3>
+        <p>بتحدد بند المصروف وتوزيعه على الوحدات، والنظام يحسب نصيب كل وحدة ويطلعلك المتأخرين باسمهم.</p>
+      </article>
+
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>الجراج · داخل الآن</span><span class="mock__pill mock__pill--live">٧ عربيات</span></div>
+          <div class="row-l"><b>ب ٤٢١</b><span>دخول ٩:١٤ ص</span></div>
+          <div class="row-l"><b>ج ١١٨</b><span>دخول ٩:٣١ ص</span></div>
+          <div class="row-l"><b>ب ٠٧٦</b><span>خروج ١٠:٠٢ ص</span></div>
+        </div>
+        <h3>بوابة وجراج مسجّلين بالعربية</h3>
+        <p>كل عربية ليها لوحة وباكية، ودخولها وخروجها متسجلين بمين سجّلهم. تعرف مين جوه المجمع دلوقتي.</p>
+      </article>
+
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>قضية ٢٠٢٦/٤٨١</span><span class="mock__pill">جارية</span></div>
+          <div class="row-l"><b>الجلسة الجاية</b><span>٢٨ ديسمبر · محكمة جنوب</span></div>
+          <div class="row-l"><b>الموكل</b><span>شركة النيل</span></div>
+          <div class="row-l"><b>المسؤول</b><span>أ. شريف</span></div>
+        </div>
+        <h3>قضية وجلسة وموكل في شاشة واحدة</h3>
+        <p>تفتح القضية تلاقي جلساتها ومستنداتها وموكلها. والتنبيه بيوصلك قبل الجلسة، مش بعدها.</p>
+      </article>
+
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>كشف حساب موكل</span><span class="mock__pill">مفتوح</span></div>
+          <div class="row-l"><b>أتعاب متفق عليها</b><span>مسجّلة</span></div>
+          <div class="row-l"><b>مدفوع</b><span>إيصالات مربوطة</span></div>
+          <div class="row-l"><b>متبقي</b><span>محسوب تلقائي</span></div>
+        </div>
+        <h3>كشف حساب يطلع من الشغل نفسه</h3>
+        <p>كل دفعة ليها إيصال، والإيصال مربوط بالقضية. المتبقي بيتحسب لوحده، فمفيش رقم بيتكتب مرتين.</p>
+      </article>
+
+      <article class="show__card">
+        <div class="mock">
+          <div class="mock__bar"><span>لوحة المتابعة</span><span class="mock__pill">اليوم</span></div>
+          <div class="kpis"><div><b>١٨</b><span>جلسة</span></div><div><b>٩٢٪</b><span>تحصيل</span></div><div><b>٤</b><span>تنبيهات</span></div></div>
+          <div class="spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h3>لوحة واحدة لصاحب الشغل</h3>
+        <p>أرقام النهارده قدامك على الموبايل: الجلسات، التحصيل، والتنبيهات اللي محتاجة قرار منك.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<style>
+/* trust */
+.trust{border-block:1px solid var(--line); background:#fff}
+.trust__row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-block:20px}
+.trust__item{display:flex; flex-direction:column; gap:2px; padding-inline-start:14px; border-inline-start:2px solid var(--green-soft)}
+.trust__item b{font-size:14px; font-weight:800}
+.trust__item span{font-size:12.5px; color:var(--ink2)}
+@media(max-width:760px){.trust__row{grid-template-columns:repeat(2,1fr); gap:14px}}
+
+/* showcase */
+.show{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px}
+@media(max-width:980px){.show{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.show{grid-template-columns:1fr}}
+.show__card{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:16px; box-shadow:var(--shadow)}
+.show__card h3{font-size:1rem; font-weight:800; margin-top:14px}
+.show__card p{font-size:13.5px; color:var(--ink2); margin-top:6px}
+.mock{background:var(--sand); border:1px solid #efe8da; border-radius:13px; padding:12px; min-height:150px; display:flex; flex-direction:column; gap:8px}
+.mock__bar{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px; font-weight:700; color:#3f4a46}
+.mock__pill{background:#fff; border:1px solid #e6dfd1; color:var(--ink2); font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px}
+.mock__pill--live{background:#e7f2ec; border-color:#c9e0d5; color:var(--green)}
+.units{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.u{display:block; height:22px; border-radius:6px; background:#fff; border:1px solid #e6dfd1}
+.u--on{background:var(--green); border-color:var(--green); opacity:.85}
+.mock__legend{display:flex; gap:12px; font-size:10.5px; color:var(--ink2); margin-top:auto}
+.dot{width:8px; height:8px; border-radius:3px; background:#fff; border:1px solid #d9d0bf; display:inline-block; margin-inline-end:4px}
+.dot--on{background:var(--green); border-color:var(--green)}
+.bar{display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:8px; font-size:10.5px; color:var(--ink2)}
+.bar i{height:8px; border-radius:99px; background:var(--green); width:var(--w); display:block; opacity:.8}
+.bar .bar--warn{background:#c98a2e}
+.bar .bar--mute{background:#c9c2b4}
+.bar b{font-size:10.5px; font-weight:800; color:var(--ink)}
+.row-l{display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid #eee7da; border-radius:9px; padding:6px 9px; font-size:11px}
+.row-l b{font-weight:800}
+.row-l span{color:var(--ink2)}
+.kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:7px}
+.kpis div{background:#fff; border:1px solid #eee7da; border-radius:9px; padding:8px; text-align:center}
+.kpis b{display:block; font-size:15px; font-weight:900}
+.kpis span{font-size:10px; color:var(--ink2)}
+.spark{display:flex; align-items:flex-end; gap:5px; height:34px; margin-top:auto}
+.spark i{flex:1; background:var(--green); opacity:.55; border-radius:3px 3px 0 0; height:calc(30% + var(--h,0%))}
+.spark i:nth-child(1){height:35%}.spark i:nth-child(2){height:55%}.spark i:nth-child(3){height:45%}
+.spark i:nth-child(4){height:70%}.spark i:nth-child(5){height:62%}.spark i:nth-child(6){height:85%}.spark i:nth-child(7){height:78%}
+</style>
+
+<section class="sec sec--sand" id="what">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">الفكرة</span>
+      <h2 class="h2">مش تطبيق تتعلمه، ده نظام بيمشي على طريقة شغلك</h2>
+      <p class="lead">نفس القاعدة في التلات منتجات: بيانات واحدة، وكل شاشة بتسحب منها.</p>
+    </div>
+    <div class="feat">
+      <div class="feat__c"><span class="feat__i">١</span><h3>شجرة بيانات واحدة</h3><p>كل سجل مربوط باللي حواليه. تعدّل في مكان، التغيير بيوصل لباقي الشاشات.</p></div>
+      <div class="feat__c"><span class="feat__i">٢</span><h3>مالية مربوطة بالشغل</h3><p>الإيصال مربوط بالقضية أو الوحدة، والمتبقي بيتحسب لوحده، مفيش جمع يدوي.</p></div>
+      <div class="feat__c"><span class="feat__i">٣</span><h3>صلاحيات لكل دور</h3><p>المحامي يشوف قضاياه بس، والمحاسب يشوف المالية، والمدير يشوف الكل.</p></div>
+      <div class="feat__c"><span class="feat__i">٤</span><h3>تقارير قدامك</h3><p>تصدير للإكسيل، وكشوف مطبوعة تطلع بالعربي وشكل يليق بالمكتب.</p></div>
+      <div class="feat__c"><span class="feat__i">٥</span><h3>من الموبايل</h3><p>تفتحه من المتصفح على الموبايل، من غير ما تنزّل حاجة.</p></div>
+      <div class="feat__c"><span class="feat__i">٦</span><h3>بياناتك تفضل لك</h3><p>بتقدر تصدّر بياناتك في أي وقت، ومفيش حاجة بتتقفل عليك.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.feat{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.feat{grid-template-columns:1fr}}
+.feat__c{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:20px}
+.feat__c h3{font-size:1rem; font-weight:800; margin-top:10px}
+.feat__c p{font-size:13.5px; color:var(--ink2); margin-top:6px}
+.feat__i{width:30px; height:30px; border-radius:9px; background:var(--green-soft); color:var(--green); display:grid; place-items:center; font-size:13px; font-weight:900}
+</style>
+
+<section class="sec" id="products">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">المنتجات</span>
+      <h2 class="h2">تلات أنظمة، وكل واحد شغال لوحده</h2>
+      <p class="lead">مش نسخة واحدة متلوّنة. كل منتج مبني على شغل مختلف، وبيتقري من بياناته.</p>
+    </div>
+    <div class="prods">
+      <article class="prod prod--maskani">
+        <div class="prod__top">
+          <div class="prod__name"><span class="prod__dot"></span> مسكني</div>
+          <span class="prod__badge">شغال</span>
+        </div>
+        <p class="prod__line">إدارة المجمعات السكنية، لشركة الإدارة أو اتحاد الملاك.</p>
+        <ul class="mods">
+          <li>مجمع ← عمارة ← وحدة ← ساكن</li>
+          <li>المصاريف المشتركة والتحصيل</li>
+          <li>وديعة الصيانة وحساباتها</li>
+          <li>الجراج والبوابات وسجل العربيات</li>
+          <li>نسب الشركاء والتوزيعات</li>
+          <li>قيود اليومية والتقارير والكشوف</li>
+        </ul>
+        <button class="btn btn--ghost btn--sm prod__cta" data-pick="maskani">شوفه في الأسئلة</button>
+      </article>
+
+      <article class="prod prod--mizan">
+        <div class="prod__top">
+          <div class="prod__name"><span class="prod__dot"></span> الميزان</div>
+          <span class="prod__badge">شغال</span>
+        </div>
+        <p class="prod__line">إدارة مكتب محاماة من القضية لحد كشف الحساب.</p>
+        <ul class="mods">
+          <li>قضايا وجلسات وتنبيهات</li>
+          <li>موكلين وخصوم ومحاموهم</li>
+          <li>أحكام وتوكيلات وتحقيقات</li>
+          <li>مالية وأتعاب وإيصالات</li>
+          <li>كشف حساب لكل موكل</li>
+          <li>بوابة موكل بلينك خاص</li>
+          <li>مستخدمين وصلاحيات لكل دور</li>
+        </ul>
+        <button class="btn btn--ghost btn--sm prod__cta" data-pick="mizan">شوفه في الأسئلة</button>
+      </article>
+
+      <article class="prod prod--erp">
+        <div class="prod__top">
+          <div class="prod__name"><span class="prod__dot"></span> elawam ERP</div>
+          <span class="prod__badge prod__badge--wip">قيد التجهيز</span>
+        </div>
+        <p class="prod__line">نظام الشركات: عملاء، مبيعات، مخازن، ومشتريات على أساس مفتوح المصدر.</p>
+        <ul class="mods">
+          <li>عملاء وفرص بيع</li>
+          <li>أصناف ومخازن</li>
+          <li>مبيعات ومشتريات</li>
+          <li>فواتير ومرتجعات</li>
+        </ul>
+        <p class="prod__wip">النظام لسه بيتجهّز، مش بنوعد بيه كمنتج جاهز. سجّل اهتمامك ونقولك أول ما يبقى جاهز للتجربة.</p>
+        <button class="btn btn--ghost btn--sm prod__cta" data-pick="erp">سجّل اهتمامك</button>
+      </article>
+    </div>
+    <p class="note center" style="max-width:70ch;margin-inline:auto">كل منتج بياخد صفحته الكاملة بنفس الترتيب اللي فوق. الصفحة دي بيت المنتجات التلاتة، وأي منتج جديد بيتضاف بنفس الشكل.</p>
+  </div>
+</section>
+
+<style>
+.prods{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:38px}
+@media(max-width:980px){.prods{grid-template-columns:1fr}}
+.prod{border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; background:#fff; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+.prod--maskani{border-top:3px solid var(--green)}
+.prod--mizan{border-top:3px solid var(--navy)}
+.prod--erp{border-top:3px solid #c98a2e; background:#fffdf8}
+.prod__top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.prod__name{display:flex; align-items:center; gap:8px; font-size:1.12rem; font-weight:900}
+.prod__dot{width:10px; height:10px; border-radius:4px; display:inline-block; transform:rotate(45deg); background:var(--green)}
+.prod--mizan .prod__dot{background:var(--navy)}
+.prod--erp .prod__dot{background:#c98a2e}
+.prod__badge{font-size:11px; font-weight:800; color:var(--green); background:var(--green-soft); border:1px solid var(--green-line); padding:3px 9px; border-radius:999px}
+.prod__badge--wip{color:var(--amber); background:var(--amber-soft); border-color:#efdcb8}
+.prod__line{font-size:13.5px; color:var(--ink2); margin-top:8px; min-height:44px}
+.mods{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:7px}
+.mods li{font-size:13.5px; padding-inline-start:20px; position:relative}
+.mods li::before{content:""; position:absolute; inset-inline-start:0; top:9px; width:9px; height:9px; border-radius:3px; background:var(--green-soft); border:1px solid var(--green-line)}
+.prod--mizan .mods li::before{background:var(--navy-soft); border-color:#d5dcec}
+.prod--erp .mods li::before{background:var(--amber-soft); border-color:#efdcb8}
+.prod__wip{font-size:12.5px; color:var(--amber); background:var(--amber-soft); border:1px solid #efdcb8; border-radius:11px; padding:9px 11px; margin-top:14px}
+.prod__cta{margin-top:auto; margin-top:18px; align-self:flex-start}
+</style>
+
+<section class="sec sec--sand" id="fits">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">مناسب لنشاطك</span>
+      <h2 class="h2">نفس الفكرة، متظبطة على شغلك</h2>
+    </div>
+    <div class="fits">
+      <div class="fit">
+        <h3>مكاتب المحاماة</h3>
+        <ul><li>قضايا وجلسات وتنبيهات</li><li>أتعاب وكشف حساب لكل موكل</li><li>صلاحيات للمحامين والسكرتارية</li></ul>
+      </div>
+      <div class="fit">
+        <h3>المجمعات والاتحادات</h3>
+        <ul><li>وحدات وسكان وملكية</li><li>مصاريف مشتركة ووديعة صيانة</li><li>جراج وبوابات وتقارير</li></ul>
+      </div>
+      <div class="fit">
+        <h3>الشركات</h3>
+        <ul><li>عملاء ومبيعات ومخازن</li><li>مشتريات وفواتير</li><li>تقارير على شاشة واحدة</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">قبل وبعد</span>
+      <h2 class="h2">من الشيتات والورق لنظام واحد</h2>
+    </div>
+    <div class="ba">
+      <div class="ba__col ba__col--before">
+        <h3>قبل</h3>
+        <ul>
+          <li>شيتات إكسيل متفرقة لكل قسم</li>
+          <li>الأرقام بتتجمع آخر الشهر يدوي</li>
+          <li>ملفين لنفس الموكل أو نفس الوحدة</li>
+          <li>الورق في الدرج، ومحدش عارف الناقص فين</li>
+        </ul>
+      </div>
+      <div class="ba__col ba__col--after">
+        <h3>بعد</h3>
+        <ul>
+          <li>كل السجلات على قاعدة واحدة</li>
+          <li>الأرقام بتتحسب لوحدها أول بأول</li>
+          <li>سجل واحد لكل موكل وكل وحدة</li>
+          <li>تنبيهات قبل الميعاد، مش بعده</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fits{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px}
+@media(max-width:900px){.fits{grid-template-columns:1fr}}
+.fit{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:20px}
+.fit h3{font-size:1.05rem; font-weight:900}
+.fit ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+.fit li{font-size:13.5px; color:var(--ink2); padding-inline-start:16px; position:relative}
+.fit li::before{content:"—"; position:absolute; inset-inline-start:0; color:var(--ink3)}
+.ba{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:34px}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ba__col{border-radius:var(--r-lg); padding:24px; border:1px solid var(--line)}
+.ba__col h3{font-size:1.05rem; font-weight:900}
+.ba__col ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+.ba__col li{font-size:14px; padding-inline-start:22px; position:relative}
+.ba__col--before{background:#fff; color:var(--ink2)}
+.ba__col--before li::before{content:"×"; position:absolute; inset-inline-start:0; color:#b4ada0; font-weight:800}
+.ba__col--after{background:var(--green-soft); border-color:var(--green-line)}
+.ba__col--after h3{color:var(--green)}
+.ba__col--after li{color:#23443a}
+.ba__col--after li::before{content:"✓"; position:absolute; inset-inline-start:0; color:var(--green); font-weight:800}
+</style>
+
+<section class="sec sec--sand">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">الأسئلة اللي في دماغك</span>
+      <h2 class="h2">اسأل، وهتلاقي الجواب هنا</h2>
+    </div>
+    <div class="acc">
+      <details open><summary>هل البرنامج صعب على الموظفين؟</summary><p>الواجهة عربي وبسيطة، وكل موظف بيشوف الشاشات اللي تخصه بس. وبنجرب معاك على بياناتك انت، مش على بيانات تجريبية غريبة.</p></details>
+      <details><summary>إيه اللي بيميزه عن أي برنامج جاهز؟</summary><p>مبني على شغل مصري فعلي: جلسات ودرجات تقاضي وتوكيلات في الميزان، ووحدات ووديعة صيانة واتحاد ملاك في مسكني. مش محتاج تظبطه من الصفر ولا تترجم شاشاته.</p></details>
+      <details><summary>بياناتي في أمان؟</summary><p>كل مكتب أو مجمع على قاعدة بياناته، وفيه صلاحيات لكل مستخدم وسجل بكل تعديل. وبتقدر تصدّر بياناتك في أي وقت.</p></details>
+      <details><summary>النظام بيشتغل منين؟</summary><p>من المتصفح على الكمبيوتر أو الموبايل، من أي مكان. مفيش تنزيل ولا سيرفر عندك.</p></details>
+      <details><summary>ينفع لمكتب صغير أو مجمع صغير؟</summary><p>أيوه. بتبدأ بالشاشات اللي محتاجها، وتزوّد الباقي لما الشغل يكبر.</p></details>
+      <details><summary>لو شغلي محتاج حاجة مخصوصة؟</summary><p>بنظبط الحقول والتقارير والصلاحيات على طريقة شغلك. قولنا محتاج إيه في المكالمة، وبنشوفه معاك.</p></details>
+      <details><summary>مين هيكلمني لو حصلت مشكلة؟</summary><p>أنا اللي بجاوب، على واتساب. مفيش تذاكر ولا انتظار رد بأيام.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">تبدأ إزاي</span>
+      <h2 class="h2">تلات خطوات، وأولها دقيقة</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step__n">١</span><h3>جاوب الأسئلة</h3><p>تمان أسئلة قصيرة، وفي الآخر بتشوف النظام المناسب ليك على الشاشة.</p></div>
+      <div class="step"><span class="step__n">٢</span><h3>عرض توضيحي</h3><p>بنفتح النظام على شغل يشبه شغلك، وتراجع الشاشات اللي هتستخدمها.</p></div>
+      <div class="step"><span class="step__n">٣</span><h3>تجربة على بياناتك</h3><p>بنبدأ ببياناتك انت، وبنمشي معاك خطوة بخطوة لحد ما يبقى شغلك كله عليه.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.acc{margin-top:30px; border-top:1px solid var(--line); max-width:840px; margin-inline:auto}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none; cursor:pointer; padding:16px 0; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+"; color:var(--green); font-size:20px; font-weight:800; line-height:1}
+.acc details[open] summary::after{content:"−"}
+.acc p{font-size:14px; color:var(--ink2); padding:0 0 16px; max-width:72ch}
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:34px}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:20px; position:relative}
+.step__n{width:34px; height:34px; border-radius:11px; background:var(--green); color:#fff; display:grid; place-items:center; font-weight:900; font-size:14px}
+.step h3{font-size:1rem; font-weight:800; margin-top:12px}
+.step p{font-size:13.5px; color:var(--ink2); margin-top:6px}
+</style>
+
+<section class="sec sec--sand" id="faq">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">أسئلة شائعة</span>
+      <h2 class="h2">برنامج إدارة مكتب محاماة، وبرنامج إدارة مجمع سكني</h2>
+    </div>
+    <div class="acc">
+      <details><summary>إيه الفرق بين مسكني والميزان؟</summary><p>مسكني للمجمعات السكنية: وحدات وسكان ومصاريف مشتركة ووديعة صيانة. الميزان لمكاتب المحاماة: قضايا وجلسات وأتعاب وكشف حساب. الاتنين على نفس الفكرة، بس كل واحد على شغل مختلف.</p></details>
+      <details><summary>هل فيه نسخة للشركات؟</summary><p>elawam ERP لسه بيتجهّز. سجّل اهتمامك وهنقولك أول ما يبقى جاهز للتجربة.</p></details>
+      <details><summary>النظام بيطبع إيصالات وكشوف؟</summary><p>أيوه، الإيصالات والكشوف بتطلع مطبوعة بالعربي وشكل يليق بالمكتب.</p></details>
+      <details><summary>أقدر أستخدمه من بره المكتب؟</summary><p>أيوه، من المتصفح على الموبايل من أي مكان.</p></details>
+      <details><summary>بيشتغل مع كام مستخدم؟</summary><p>من صاحب المكتب لوحده لحد فريق كامل، وكل مستخدم ليه صلاحياته.</p></details>
+      <details><summary>أبدأ إزاي؟</summary><p>جاوب الأسئلة فوق، وفي الآخر بتشوف النظام المناسب، وبعدها بنكلمك نحدد العرض التوضيحي.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec en">
+  <div class="wrap">
+    <h2 class="h2">elawam — Arabic-first business software from Egypt</h2>
+    <p class="lead">Maskani for residential compound management, Al-Mizan for law offices, and elawam ERP for companies. Built in Arabic, right to left, on one database per customer.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <div>
+      <div class="brand"><span class="dot"></span> elawam</div>
+      <p class="foot__note">نسخة تجريبية للمراجعة. المنتجات والأسعار والوعود النهائية بتتحدد بعد موافقتك.</p>
+    </div>
+    <div class="foot__links">
+      <span>مسكني</span><span>الميزان</span><span>elawam ERP</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+.en{background:#fff; border-top:1px solid var(--line)}
+.en h2{font-size:1.35rem;direction:ltr;text-align:left}
+.en .lead{direction:ltr; text-align:left}
+.foot{background:#132320; color:#e9e3d6; padding-block:34px}
+.foot__row{display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.foot .brand{color:#fff}
+.foot__note{font-size:12.5px; color:#a9b3ae; margin-top:8px; max-width:52ch}
+.foot__links{display:flex; gap:16px; font-size:13px; color:#c8d0cb}
+</style>
+
+<script>
+(function(){
+  var AR=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d];});}
+  var $=function(id){return document.getElementById(id);};
+
+  var PRODUCTS={
+    maskani:{
+      name:'مسكني', status:'live', tone:'green',
+      line:'إدارة المجمعات السكنية: وحدات، سكان، مصاريف مشتركة، وديعة صيانة، وجراج.',
+      who:[{t:'شركة إدارة أملاك',g:'بتدير أكتر من مجمع'},{t:'اتحاد ملاك',g:'عمارة أو أكتر'},{t:'مالك بيدير بنفسه',g:'مجمع واحد'}],
+      scaleQ:'عندك كام وحدة في المجمع؟',
+      scale:[{t:'أقل من ٢٠ وحدة',g:'مجمع صغير'},{t:'من ٢٠ لـ ١٠٠',g:'عمارتين لتلاتة'},{t:'من ١٠٠ لـ ٣٠٠',g:'مجمع كبير'},{t:'أكتر من ٣٠٠',g:'أكتر من مجمع'}],
+      needs:[{t:'وحدات وسكان'},{t:'مصاريف مشتركة'},{t:'وديعة صيانة'},{t:'جراج وبوابات'},{t:'تقارير وكشوف'},{t:'نسب شركاء وتوزيعات'}],
+      why:'شغلك مجمع سكني، والنظام مبني على شجرة واحدة: مجمع ← عمارة ← وحدة ← ساكن، فالمالية والصيانة والجراج كلهم على نفس البيانات.',
+      plan:'تتحدد بعد ما نشوف عدد الوحدات والجراج، لأن ده اللي بيحدد الشاشات اللي هتتفتح.'
+    },
+    mizan:{
+      name:'الميزان', status:'live', tone:'navy',
+      line:'إدارة مكتب محاماة: قضايا وجلسات وموكلين وأتعاب وكشف حساب.',
+      who:[{t:'المحامين بس',g:'من غير سكرتارية'},{t:'محامين وسكرتارية',g:'مكتب صغير'},{t:'محامين ومحاسب',g:'مكتب بيدير فلوس'},{t:'المكتب كله',g:'كل الأقسام'}],
+      scaleQ:'عندك كام قضية شغالة دلوقت؟',
+      scale:[{t:'أقل من ٥٠ قضية',g:'مكتب صغير'},{t:'من ٥٠ لـ ١٥٠',g:'شغل مستمر'},{t:'من ١٥٠ لـ ٤٠٠',g:'مكتب كبير'},{t:'أكتر من ٤٠٠',g:'أكتر من مكتب'}],
+      needs:[{t:'قضايا وجلسات'},{t:'موكلين وخصوم'},{t:'مالية وأتعاب'},{t:'توكيلات وتحقيقات'},{t:'تقارير وكشوف'},{t:'بوابة موكل'}],
+      why:'شغلك مكتب محاماة، والنظام مبني على القضية: جلساتها وموكلها وأتعابها في مكان واحد، والمتبقي بيتحسب من الإيصالات نفسها.',
+      plan:'بتتحدد على عدد المقاعد اللي هتستخدم النظام: المحامين والسكرتارية والمحاسب.'
+    },
+    erp:{
+      name:'elawam ERP', status:'wip', tone:'amber',
+      line:'نظام الشركات: عملاء، مبيعات، مخازن، ومشتريات. لسه بيتجهّز.',
+      who:[{t:'أنا لوحدي',g:'شركة صغيرة'},{t:'محاسب',g:'بيدير الفلوس'},{t:'كل الأقسام',g:'مبيعات ومخازن ومشتريات'},{t:'مش متأكد لسه',g:'نشوف مع بعض'}],
+      scaleQ:'كام واحد هيستخدم النظام؟',
+      scale:[{t:'مستخدم واحد'},{t:'من ٢ لـ ٥'},{t:'من ٦ لـ ١٥'},{t:'أكتر من ١٥'}],
+      needs:[{t:'عملاء ومبيعات'},{t:'مخازن وأصناف'},{t:'مشتريات'},{t:'فواتير'},{t:'تقارير'},{t:'ربط بأنظمة تانية'}],
+      why:'شغلك شركة، والـERP هو اللي بيجمع المبيعات والمخازن والمشتريات على قاعدة واحدة.',
+      plan:'النظام لسه قيد التجهيز. بنسجّل اهتمامك، ومش بنوعد بميعاد لحد ما يبقى جاهز للتجربة فعلاً.'
+    }
+  };
+
+  var ACTIVITY=[
+    {t:'مكتب محاماة',g:'أو مستشار قانوني',go:'mizan'},
+    {t:'مجمع سكني',g:'أو شركة إدارة أملاك',go:'maskani'},
+    {t:'اتحاد ملاك',g:'عمارة أو أكتر',go:'maskani'},
+    {t:'مقاولات وتشطيبات',g:'شركة مقاولات',go:'erp'},
+    {t:'تجارة وتوزيع',g:'جملة أو تجزئة',go:'erp'},
+    {t:'مصنع أو ورشة',g:'إنتاج وتصنيع',go:'erp'},
+    {t:'خدمات أو نشاط تاني',g:'شركة خدمات',go:'erp'},
+    {t:'أكتر من حاجة، أو مش متأكد',g:'سؤال توضيحي صغير',go:'unsure'}
+  ];
+  var CLARIFY=[
+    {t:'شغل مكتبي أو قانوني',g:'قضايا وموكلين',go:'mizan'},
+    {t:'عقارات ومجمعات',g:'وحدات وسكان',go:'maskani'},
+    {t:'تجارة أو تصنيع',g:'مخازن ومبيعات',go:'erp'},
+    {t:'حاجة تانية',g:'هنحددها في المكالمة',go:'erp'}
+  ];
+  var SYSTEM=[
+    {t:'ورق وإكسيل',g:'شيتات متفرقة'},
+    {t:'برنامج قديم',g:'ومش مكفّي'},
+    {t:'نظام ومش مناسب',g:'بندفع ومش مستفيدين'},
+    {t:'مفيش نظام',g:'بنبدأ من الصفر'}
+  ];
+  var TIMELINE=[
+    {t:'في أسرع وقت',g:'خلال الشهر'},
+    {t:'قريب',g:'خلال ١ لـ ٣ شهور'},
+    {t:'مش مستعجل',g:'خلال ٦ شهور'},
+    {t:'بجمع معلومات',g:'للمستقبل'}
+  ];
+  var ROLE=[
+    {t:'صاحب الشغل',g:'أو مدير عام'},
+    {t:'مدير',g:'مسؤول التنفيذ'},
+    {t:'محاسب',g:'مسؤول الفلوس'},
+    {t:'موظف',g:'هبلّغ الإدارة'}
+  ];
+
+  var S={view:'quiz',step:0,a:{},product:null,extra:false};
+
+  function P(){return PRODUCTS[S.product||'mizan'];}
+
+  function flow(){
+    var f=[{k:'activity',q:'شغلك إيه؟',opts:ACTIVITY}];
+    if(S.a.activity==='unsure') f.push({k:'clarify',q:'إيه أقرب حاجة لشغلك؟',opts:CLARIFY});
+    f.push({k:'who',q:'مين اللي هيستخدم النظام؟',opts:function(){return P().who;}});
+    f.push({k:'system',q:'بتدير شغلك دلوقتي بإيه؟',opts:SYSTEM});
+    f.push({k:'scale',q:function(){return P().scaleQ;},opts:function(){return P().scale;}});
+    f.push({k:'timeline',q:'ناوي تبدأ إمتى؟',opts:TIMELINE});
+    f.push({k:'role',q:'إنت مين في الشغل؟',opts:ROLE});
+    f.push({k:'needs',q:'محتاج إيه بالظبط؟',multi:true,opts:function(){return P().needs;}});
+    f.push({k:'contact',type:'contact'});
+    return f;
+  }
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function chipsHTML(){
+    var f=flow(),out=[];
+    for(var i=0;i<f.length;i++){
+      var k=f[i].k, v=S.a[k];
+      if(!v) continue;
+      if(Array.isArray(v)){ if(v.length) out.push('<span class="chip">'+esc(ar(v.length)+' اختيار')+'</span>'); }
+      else out.push('<span class="chip">'+esc(v)+'</span>');
+    }
+    return out.join('');
+  }
+
+  function setRing(i,total){
+    var pct=(i+1)/total;
+    var C=119.4;
+    var r=$('ring'); if(r){r.style.strokeDashoffset=String(C-(C*pct));}
+    var n=$('ringN'); if(n){n.textContent=ar(i+1);}
+  }
+
+  function renderQuiz(){
+    var f=flow(), total=f.length, st=f[Math.min(S.step,total-1)];
+    setRing(S.step,total);
+    $('qNote').textContent='من غير أي دفع، ومن غير بطاقة ائتمان.';
+    if(st.type==='contact'){return renderContact(total);}
+    var q=typeof st.q==='function'?st.q():st.q;
+    var opts=typeof st.opts==='function'?st.opts():st.opts;
+    var html='<div class="q__n">سؤال '+ar(S.step+1)+' من '+ar(total)+'</div><div class="q__t">'+esc(q)+'</div><div class="opts">';
+    for(var i=0;i<opts.length;i++){
+      var o=opts[i];
+      var on = st.multi ? (S.a[st.k]||[]).indexOf(o.t)>-1 : S.a[st.k]===o.t;
+      html+='<button type="button" class="opt'+(on?' is-on':'')+'" data-opt="'+i+'"'+(st.multi?' data-multi="1"':'')+'>'
+        +'<span class="opt__tick">'+(on?'✓':'')+'</span>'
+        +'<span><b class="opt__k">'+esc(o.t)+'</b>'+(o.g?' <span class="opt__g">'+esc(o.g)+'</span>':'')+'</span>'
+        +'</button>';
+    }
+    html+='</div>';
+    $('qBody').innerHTML=html;
+
+    var foot='';
+    if(S.step>0){foot+='<button type="button" class="linky" data-back="1">→ رجوع</button>';}
+    else {foot+='<span class="note" style="margin:0">اختار إجابة وهنكمّل لوحدنا</span>';}
+    if(st.multi) foot+='<button type="button" class="btn btn--primary btn--sm" data-next="1">التالي</button>';
+    else if(st.k==='role') foot+='<button type="button" class="linky" data-next="1">تخطي</button>';
+    else foot+='<span></span>';
+    $('qFoot').innerHTML=foot;
+
+    $('qBody').querySelectorAll('[data-opt]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var idx=+btn.getAttribute('data-opt');
+        var o=opts[idx];
+        if(st.multi){
+          var arr=S.a[st.k]||[];
+          var at=arr.indexOf(o.t);
+          if(at>-1) arr.splice(at,1); else arr.push(o.t);
+          S.a[st.k]=arr;
+          renderQuiz(); $('qChips').innerHTML=chipsHTML();
+          return;
+        }
+        S.a[st.k]=o.t;
+        if(st.k==='activity'||st.k==='clarify'){
+          if(o.go==='unsure'){S.a.activity='unsure';S.product=null;}
+          else{S.product=o.go;}
+        }
+        $('qChips').innerHTML=chipsHTML();
+        setTimeout(goNext,170);
+      });
+    });
+    $('qFoot').querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',back);});
+    $('qFoot').querySelectorAll('[data-next]').forEach(function(b){b.addEventListener('click',goNext);});
+  }
+
+  function goNext(){
+    var f=flow();
+    if(S.step>=f.length-2){S.view='result';}
+    else{S.step++;}
+    render();
+  }
+  function back(){
+    var f=flow();
+    if(S.view==='result'){S.view='quiz';S.step=f.length-2;}
+    else if(S.step>0){S.step--;}
+    render();
+  }
+
+  function renderResult(){
+    var f=flow(), total=f.length, p=P();
+    setRing(total-1,total);
+    $('qNote').textContent='الترشيح ده بناءً على إجاباتك. رقمك مش مطلوب عشان تشوفه.';
+    var needs=(S.a.needs||[]);
+    var h='<div class="q__n">نتيجتك</div>'
+      +'<div class="result"><div class="k">المناسب ليك</div><h4>'+esc(p.name)+'</h4>'
+      +'<p>'+esc(p.why)+'</p>'
+      +'<p><b>الباقة:</b> '+esc(p.plan)+'</p></div>';
+    if(needs.length){
+      h+='<div class="opts" style="margin-top:14px"><div class="q__n">الشاشات اللي هتتفتح ليك</div>'
+        +'<div class="chips" style="margin-top:2px">'+needs.map(function(n){return '<span class="chip">'+esc(n)+'</span>';}).join('')+'</div></div>';
+    }
+    $('qBody').innerHTML=h;
+    $('qFoot').innerHTML='<button type="button" class="linky" data-back="1">→ رجوع</button>'
+      +'<button type="button" class="btn btn--primary btn--sm" data-contact="1">خلّينا نكلّمك</button>';
+    $('qFoot').querySelector('[data-back]').addEventListener('click',back);
+    $('qFoot').querySelector('[data-contact]').addEventListener('click',function(){S.view='quiz';S.step=f.length-1;render();});
+  }
+
+  function renderContact(total){
+    setRing(total-1,total);
+    $('qNote').textContent='نسخة تجريبية: البيانات مش بتتبعت ولا بتتسجل في أي مكان.';
+    var v=S.a;
+    var h='<div class="q__n">آخر خطوة · سؤال '+ar(total)+' من '+ar(total)+'</div>'
+      +'<div class="q__t">هنكلّمك على رقم مين؟</div>'
+      +'<div class="field"><label for="f-name">الاسم *</label><input id="f-name" autocomplete="name" value="'+esc(v.name||'')+'"><div class="err" id="e-name"></div></div>'
+      +'<div class="field"><label for="f-phone">رقم الموبايل *</label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" value="'+esc(v.phone||'')+'"><div class="err" id="e-phone"></div></div>'
+      +'<div class="field"><label for="f-org">اسم المكتب أو الشركة *</label><input id="f-org" autocomplete="organization" value="'+esc(v.org||'')+'"><div class="err" id="e-org"></div></div>'
+      +'<div class="field"><label for="f-mail">الإيميل (اختياري)</label><input id="f-mail" inputmode="email" autocomplete="email" value="'+esc(v.email||'')+'"><div class="err" id="e-mail"></div></div>';
+    $('qBody').innerHTML=h;
+    $('qFoot').innerHTML='<button type="button" class="linky" data-back="1">→ رجوع</button>'
+      +'<button type="button" class="btn btn--primary btn--sm" data-send="1">ابعت الطلب</button>';
+    $('qFoot').querySelector('[data-back]').addEventListener('click',back);
+    $('qFoot').querySelector('[data-send]').addEventListener('click',submit);
+  }
+
+  function submit(){
+    var name=$('f-name').value.trim(), phone=$('f-phone').value.replace(/[^\d+]/g,''), org=$('f-org').value.trim(), mail=$('f-mail').value.trim();
+    ['name','phone','org','mail'].forEach(function(k){var e=$('e-'+k); if(e) e.textContent='';});
+    var bad=false;
+    if(!name){$('e-name').textContent='اكتب اسمك';bad=true;}
+    if(!/^0(1[0125]\d{8}|[2-9]\d{7,8})$/.test(phone)){$('e-phone').textContent='اكتب رقم موبايل صحيح (١١ رقم يبدأ بـ ٠١)';bad=true;}
+    if(!org){$('e-org').textContent='اكتب اسم المكتب أو الشركة';bad=true;}
+    if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){$('e-mail').textContent='الإيميل غير صحيح';bad=true;}
+    if(bad) return;
+    S.a.name=name;S.a.phone=phone;S.a.org=org;S.a.email=mail;
+    S.view='thanks';render();
+  }
+
+  function renderThanks(){
+    var p=P();
+    $('qNote').textContent='';
+    var txt='طلب عرض توضيحي\nالاسم: '+(S.a.name||'')+'\nالمنشأة: '+(S.a.org||'')+'\nالموبايل: '+(S.a.phone||'')
+      +'\nالنظام: '+p.name+'\nالشغل: '+(S.a.activity||'')+'\nالحجم: '+(S.a.scale||'')
+      +'\nالمحتاج: '+((S.a.needs||[]).join('، '));
+    $('qBody').innerHTML='<div class="thanks"><div class="big">✓</div><h4>تمام، إحنا جاهزين</h4>'
+      +'<p>ده شكل اللي هيحصل بعد ما تدوس: طلبك يوصلك على واتساب ولوحة، وفيه كل إجاباتك.</p>'
+      +'<p style="color:var(--red);font-weight:700;margin-top:10px">بس دي نسخة تجريبية: مفيش بيانات اتبعتت ولا اتسجلت في أي مكان.</p>'
+      +'<div class="wa" style="text-align:right">'+esc(txt)+'</div></div>';
+    $('qFoot').innerHTML='<button type="button" class="linky" data-reset="1">← ابدأ من الأول</button><span></span>';
+    $('qFoot').querySelector('[data-reset]').addEventListener('click',function(){
+      S={view:'quiz',step:0,a:{},product:null,extra:false};render();
+    });
+  }
+
+  function render(){
+    if(S.view==='result'){renderResult();$('qChips').innerHTML=chipsHTML();return;}
+    if(S.view==='thanks'){renderThanks();return;}
+    renderQuiz();
+    $('qChips').innerHTML=chipsHTML();
+  }
+
+  document.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.getAttribute('data-pick');
+      S={view:'quiz',step:1,a:{},product:id,extra:false};
+      S.a.activity=(id==='mizan'?'مكتب محاماة':id==='maskani'?'مجمع سكني':'خدمات أو نشاط تاني');
+      render();
+      var q=$('quiz'); if(q){q.scrollIntoView({behavior:'smooth',block:'center'});}
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
